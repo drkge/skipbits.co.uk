@@ -3,6 +3,10 @@
   "description": "Labyrinth plates for skip and container doors.",
   "group": "skip-parts",
   "order": 11,
+  "goesWith": [
+    "door-lock-components",
+    "skip-lids"
+  ],
   "products": [
     {
       "id": "labyrinth-plate-bfd6136",

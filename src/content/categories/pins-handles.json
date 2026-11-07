@@ -3,6 +3,10 @@
   "description": "Pins and handles for skip doors and fittings.",
   "group": "skip-parts",
   "order": 10,
+  "goesWith": [
+    "door-lock-components",
+    "skip-accessories"
+  ],
   "products": [
     {
       "id": "handle-bfd7118",

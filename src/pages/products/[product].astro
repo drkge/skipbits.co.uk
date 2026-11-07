@@ -6,7 +6,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import ProductCard from "@/components/ProductCard.astro";
 import ProductImage from "@/components/ProductImage.astro";
-import { getCategories, getProducts, type Product } from "@/lib/catalog";
+import { companionProducts, getCategories, getProducts, relatedProducts, type Product } from "@/lib/catalog";
 import { enquiryMailto } from "@/lib/enquiry";
 import { breadcrumbList } from "@/lib/schema";
 import { BUSINESS, GROUPS, TEL_HREF } from "@/consts";
@@ -23,7 +23,8 @@ interface Props {
 const { product } = Astro.props;
 const category = (await getCategories()).find((c) => c.id === product.category.id)!;
 const group = GROUPS.find((g) => g.id === category.group)!;
-const related = category.products.filter((other) => other.id !== product.id).slice(0, 4);
+const related = relatedProducts(product, category);
+const companions = companionProducts(product, category, related);
 
 const trail = [
   { name: "Home", href: "/" },
@@ -184,6 +185,26 @@ const socialImage = product.photos[0] ? (await getImage({ src: product.photos[0]
         </div>
         <div class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {related.map((other) => <ProductCard product={other} />)}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    companions.length > 0 && (
+      <section class="wrap mt-16" aria-labelledby="companions">
+        <h2 id="companions" class="display text-2xl sm:text-3xl">
+          Often ordered with
+        </h2>
+        <nav aria-label="Related collections" class="mt-3 flex flex-wrap gap-2">
+          {category.companions.map((other) => (
+            <a href={other.href} class="rounded-full border border-stone-200 px-3 py-1 text-sm font-medium text-ink hover:border-ink">
+              {other.title}
+            </a>
+          ))}
+        </nav>
+        <div class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          {companions.map((other) => <ProductCard product={other} />)}
         </div>
       </section>
     )

@@ -3,6 +3,11 @@
   "description": "Weld-on skip hinges in left and right hand versions.",
   "group": "skip-parts",
   "order": 5,
+  "goesWith": [
+    "skip-profiles",
+    "door-lock-components",
+    "pins-handles"
+  ],
   "products": [
     {
       "id": "skip-hinge-bfd3437",

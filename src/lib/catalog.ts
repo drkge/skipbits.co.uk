@@ -21,6 +21,8 @@ export type Category = {
   own: Product[];
   /** Own products plus any listed here via `alsoIn`. */
   products: Product[];
+  /** The categories named in `goesWith`. */
+  companions: Category[];
 };
 
 export type Product = ProductData & {
@@ -78,7 +80,7 @@ export async function getCategories(): Promise<Category[]> {
         ),
       };
     });
-    return { id: entry.id, href, ...entry.data, own, products: [...own] };
+    return { id: entry.id, href, ...entry.data, own, products: [...own], companions: [] };
   });
 
   const byId = new Map(categories.map((category) => [category.id, category]));
@@ -94,12 +96,43 @@ export async function getCategories(): Promise<Category[]> {
     }
   }
 
+  for (const category of categories) {
+    category.companions = category.goesWith.map((other) => {
+      const target = byId.get(other);
+      if (!target) throw new Error(`${category.id}.json lists goesWith "${other}", but there is no ${other}.json.`);
+      return target;
+    });
+  }
+
   cache = categories;
   return categories;
 }
 
 export async function getProducts(): Promise<Product[]> {
   return (await getCategories()).flatMap((category) => category.own);
+}
+
+/**
+ * The next few products after this one in its category, wrapping round, so every
+ * product is linked from its neighbours rather than every page showing the same few.
+ */
+export function relatedProducts(product: Product, category: Category, count = 4) {
+  const at = category.products.findIndex((other) => other.id === product.id);
+  return [...category.products.slice(at + 1), ...category.products.slice(0, Math.max(at, 0))].slice(0, count);
+}
+
+/**
+ * Parts from the category's `goesWith` categories. Each product starts at a
+ * different point in that list, so the links are spread across all of them.
+ */
+export function companionProducts(product: Product, category: Category, exclude: Product[] = [], count = 4) {
+  const skip = new Set([product.id, ...exclude.map((other) => other.id)]);
+  const pool = [...new Map(category.companions.flatMap((c) => c.products).map((p) => [p.id, p])).values()].filter(
+    (other) => !skip.has(other.id),
+  );
+  if (pool.length <= count) return pool;
+  const start = (Math.max(category.products.findIndex((other) => other.id === product.id), 0) * count) % pool.length;
+  return [...pool.slice(start), ...pool.slice(0, start)].slice(0, count);
 }
 
 /** The first image of the first product that has one, for category cards. */

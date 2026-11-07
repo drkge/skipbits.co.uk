@@ -3,6 +3,10 @@
   "description": "Weld-on mounting plates for fitting skip rollers.",
   "group": "skip-parts",
   "order": 3,
+  "goesWith": [
+    "skip-rollers",
+    "shafts-for-skip-rollers"
+  ],
   "products": [
     {
       "id": "roller-mounting-plate-bfd7099",

@@ -3,6 +3,11 @@
   "description": "Hinge bars, rods, pins and brackets for trade waste bins.",
   "group": "bin-spares",
   "order": 25,
+  "goesWith": [
+    "trade-waste-lids",
+    "bin-locks-keys",
+    "bin-spares"
+  ],
   "products": [
     {
       "id": "selloc-pins-for-1100l-bars",

@@ -3,6 +3,12 @@
   "description": "Pressed steel profiles for building and repairing skips.",
   "group": "skip-parts",
   "order": 9,
+  "goesWith": [
+    "skip-hinges",
+    "skip-lugs",
+    "curved-bars",
+    "skip-accessories"
+  ],
   "products": [
     {
       "id": "plate-profile-bfd6161",

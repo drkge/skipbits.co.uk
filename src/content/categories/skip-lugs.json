@@ -3,6 +3,11 @@
   "description": "Forged lifting lugs for chain-lift skips.",
   "group": "skip-parts",
   "order": 6,
+  "goesWith": [
+    "skip-profiles",
+    "cable-lift-hooks-guides",
+    "ratchet-load-binders"
+  ],
   "products": [
     {
       "id": "skip-lug-mounting-plate",

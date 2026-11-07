@@ -3,6 +3,11 @@
   "description": "Steel and polyurethane rollers for roll-on and hook-loader skips, with matching shafts and mounting plates.",
   "group": "skip-parts",
   "order": 1,
+  "goesWith": [
+    "shafts-for-skip-rollers",
+    "roller-mounting-plates",
+    "heavy-duty-roller-track"
+  ],
   "products": [
     {
       "id": "poly-roller",

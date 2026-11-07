@@ -3,6 +3,10 @@
   "description": "Spare parts and accessories for Eurobins.",
   "group": "skip-parts",
   "order": 16,
+  "goesWith": [
+    "eurocontainer-lids",
+    "castors-wheels"
+  ],
   "products": [
     {
       "id": "eurobin-accessory-bfd7516",

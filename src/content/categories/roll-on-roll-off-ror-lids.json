@@ -3,6 +3,10 @@
   "description": "Lids and doors for roll-on roll-off containers.",
   "group": "lids",
   "order": 18,
+  "goesWith": [
+    "skip-lids",
+    "door-lock-components"
+  ],
   "products": [
     {
       "id": "overlapping-doors-823mm-x-801mm",

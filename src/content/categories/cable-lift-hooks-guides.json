@@ -3,6 +3,10 @@
   "description": "Cable lift hooks and guides, available as full sets.",
   "group": "skip-parts",
   "order": 14,
+  "goesWith": [
+    "skip-lugs",
+    "skip-accessories"
+  ],
   "products": [
     {
       "id": "cable-lift-hooks-guides",

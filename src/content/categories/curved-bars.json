@@ -3,6 +3,10 @@
   "description": "Curved bars and bale bars for skip and container builds.",
   "group": "skip-parts",
   "order": 8,
+  "goesWith": [
+    "cheek-plates-for-curved-bars",
+    "skip-profiles"
+  ],
   "products": [
     {
       "id": "bfd4225-curved-bar",

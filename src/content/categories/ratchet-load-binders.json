@@ -3,6 +3,10 @@
   "description": "Ratchet load binders for securing loads.",
   "group": "skip-parts",
   "order": 13,
+  "goesWith": [
+    "closed-body-rigging-screws",
+    "skip-lugs"
+  ],
   "products": [
     {
       "id": "3-8-ratchet-load-binder-red",

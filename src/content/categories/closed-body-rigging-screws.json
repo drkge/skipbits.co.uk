@@ -3,6 +3,10 @@
   "description": "Closed body rigging screws from M8 to M48.",
   "group": "skip-parts",
   "order": 15,
+  "goesWith": [
+    "ratchet-load-binders",
+    "skip-accessories"
+  ],
   "products": [
     {
       "id": "closed-body-rigger-screw",

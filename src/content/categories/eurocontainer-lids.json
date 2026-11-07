@@ -3,6 +3,10 @@
   "description": "Replacement lids for Eurocontainers.",
   "group": "lids",
   "order": 19,
+  "goesWith": [
+    "eurobin-accessories",
+    "castors-wheels"
+  ],
   "products": [
     {
       "id": "rel-slave-973mm-x-1295mm-eurocontainer",
