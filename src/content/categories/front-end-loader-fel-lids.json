@@ -3,6 +3,10 @@
   "description": "Lids for front end loader containers.",
   "group": "lids",
   "order": 20,
+  "goesWith": [
+    "rear-end-loader-rel-lids",
+    "bin-locks-keys"
+  ],
   "products": [
     {
       "id": "front-end-loader-and-skip-lid-1186mm-x-898mm",

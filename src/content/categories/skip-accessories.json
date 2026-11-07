@@ -3,6 +3,11 @@
   "description": "Tailboard fittings, forkets, bolts and other skip accessories.",
   "group": "skip-parts",
   "order": 17,
+  "goesWith": [
+    "skip-profiles",
+    "pins-handles",
+    "door-lock-components"
+  ],
   "products": [
     {
       "id": "cattle-ramp-fastener",

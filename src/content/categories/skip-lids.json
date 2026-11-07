@@ -3,6 +3,10 @@
   "description": "Plastic lids and overlapping doors for skips and enclosed containers.",
   "group": "lids",
   "order": 22,
+  "goesWith": [
+    "roll-on-roll-off-ror-lids",
+    "labyrinth-plates"
+  ],
   "products": [
     {
       "id": "1100l-trade-waste-lid-1237mm-x-977mm-saracen-lid",

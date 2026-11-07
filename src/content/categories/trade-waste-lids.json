@@ -3,6 +3,11 @@
   "description": "Replacement lids for four-wheeled trade waste bins from 500 to 1700 litres.",
   "group": "lids",
   "order": 23,
+  "goesWith": [
+    "bin-hinges",
+    "bin-locks-keys",
+    "bin-spares"
+  ],
   "products": [
     {
       "id": "1700l-recycling-lid-1634mm-x-1141mm-rubber-rosettes",

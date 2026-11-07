@@ -3,6 +3,10 @@
   "description": "Cheek plates to suit our curved bars.",
   "group": "skip-parts",
   "order": 7,
+  "goesWith": [
+    "curved-bars",
+    "skip-profiles"
+  ],
   "products": [
     {
       "id": "cheek-plate-for-curved-bar-bfd6904",

@@ -3,6 +3,10 @@
   "description": "Lids and folding fronts for rear end loader containers.",
   "group": "lids",
   "order": 21,
+  "goesWith": [
+    "front-end-loader-fel-lids",
+    "skip-lids"
+  ],
   "products": [
     {
       "id": "rel-trade-waste-lid-969mm-x-1258mm",

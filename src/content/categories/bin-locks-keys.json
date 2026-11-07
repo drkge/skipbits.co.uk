@@ -3,6 +3,11 @@
   "description": "Locks, keys and catch plates for trade waste bins.",
   "group": "bin-spares",
   "order": 24,
+  "goesWith": [
+    "trade-waste-lids",
+    "bin-hinges",
+    "bin-spares"
+  ],
   "products": [
     {
       "id": "press-2-lock-plate-for-240l-lid",

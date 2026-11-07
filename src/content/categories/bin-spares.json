@@ -3,6 +3,11 @@
   "description": "Drain plugs, bungs, handles and other spare parts for trade waste bins.",
   "group": "bin-spares",
   "order": 27,
+  "goesWith": [
+    "castors-wheels",
+    "bin-hinges",
+    "trade-waste-lids"
+  ],
   "products": [
     {
       "id": "prop-for-mm-mg",

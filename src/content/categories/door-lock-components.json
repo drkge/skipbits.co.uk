@@ -3,6 +3,11 @@
   "description": "Door locks, bolts and catches for skip and container doors.",
   "group": "skip-parts",
   "order": 12,
+  "goesWith": [
+    "labyrinth-plates",
+    "pins-handles",
+    "skip-hinges"
+  ],
   "products": [
     {
       "id": "38mm-hole",

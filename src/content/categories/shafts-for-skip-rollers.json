@@ -3,6 +3,10 @@
   "description": "Replacement shafts to suit our skip rollers.",
   "group": "skip-parts",
   "order": 2,
+  "goesWith": [
+    "skip-rollers",
+    "roller-mounting-plates"
+  ],
   "products": [
     {
       "id": "shaft-for-skip-rollers-bfd6267",

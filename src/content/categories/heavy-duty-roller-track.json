@@ -3,6 +3,10 @@
   "description": "Heavy duty roller track for skips and containers.",
   "group": "skip-parts",
   "order": 4,
+  "goesWith": [
+    "skip-rollers",
+    "roller-mounting-plates"
+  ],
   "products": [
     {
       "id": "heavy-duty-roller-track",

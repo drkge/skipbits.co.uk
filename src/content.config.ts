@@ -41,6 +41,8 @@ const categories = defineCollection({
     group: z.enum(groupIds),
     /** Position within its group. */
     order: z.number(),
+    /** Categories whose parts are often ordered alongside these (by file name). Linked from product and category pages. */
+    goesWith: z.array(slug).default([]),
     products: z.array(product),
   }),
 });
