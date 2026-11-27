@@ -169,6 +169,16 @@
       "code": "INSERTPLUG/CO",
       "description": [],
       "images": []
+    },
+    {
+      "id": "240l-wheelie-bin-lid-rotomoulded",
+      "name": "240L Wheelie Bin Lid - Rotomoulded",
+      "code": "CC0240DM",
+      "description": [
+        "Tough single-skin rotomoulded replacement lid for most standard 240 litre wheelie bins, 669mm x 548mm.",
+        "Fits standard 240 litre hinge lugs. A retaining handle (NL27) is available to keep the lid shut in bad weather and keep vermin out."
+      ],
+      "images": []
     }
   ]
 }

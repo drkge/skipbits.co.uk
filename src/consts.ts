@@ -81,3 +81,11 @@ export const FEATURED_CATEGORIES = [
   "trade-waste-lids",
   "closed-body-rigging-screws",
 ];
+
+/** The group's websites, linked from every footer. The current site is left out where it's shown. */
+export const OUR_SITES = [
+  { name: "Britannia IoT", href: "https://britanniaiot.co.uk/", blurb: "Smart bin sensors and waste collection software" },
+  { name: "Caledonia Containers", href: "https://caledoniacontainers.co.uk/", blurb: "Skip and container manufacturing and repairs" },
+  { name: "Dusty Bins", href: "https://dustybins.co.uk/", blurb: "Recycling bins, litter bins and wheelie bins" },
+  { name: "Skip Bits", href: "https://skipbits.co.uk/", blurb: "Skip and container parts, lids and bin spares" },
+];
