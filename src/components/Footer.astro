@@ -1,10 +1,11 @@
 ---
 import { Icon } from "astro-icon/components";
 import { getCategories } from "@/lib/catalog";
-import { BUSINESS, GROUPS, TEL_HREF, MAILTO_HREF } from "@/consts";
+import { BUSINESS, OUR_SITES, SITE_URL, GROUPS, TEL_HREF, MAILTO_HREF } from "@/consts";
 
 const categories = await getCategories();
 const year = new Date().getFullYear();
+const otherSites = OUR_SITES.filter((site) => !site.href.startsWith(SITE_URL));
 ---
 
 <footer class="mt-24 border-t-4 border-sun-400 bg-ink text-stone-300">
@@ -52,6 +53,24 @@ const year = new Date().getFullYear();
         </div>
       ))
     }
+  </div>
+
+  <div class="border-t border-white/10">
+    <nav aria-labelledby="our-sites" class="wrap flex flex-col gap-3 py-6 text-sm lg:flex-row lg:items-baseline lg:gap-8">
+      <h2 id="our-sites" class="eyebrow shrink-0 text-stone-400">Our other sites</h2>
+      <ul class="flex flex-wrap gap-x-8 gap-y-2">
+        {
+          otherSites.map((site) => (
+            <li>
+              <a href={site.href} class="hover:underline">
+                <span class="font-semibold text-white">{site.name}</span>
+                <span class="text-stone-400"> · {site.blurb}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
   </div>
 
   <div class="border-t border-white/10">

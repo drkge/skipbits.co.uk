@@ -261,6 +261,55 @@
         "strap-hinge-2.png",
         "strap-hinge-3.png"
       ]
+    },
+    {
+      "id": "am-spring-kit",
+      "name": "AM Spring Kit for Skip Lids",
+      "code": "AMSPRINGKIT",
+      "alsoIn": [
+        "skip-lids"
+      ],
+      "description": [
+        "Spring-assisted hardware kit that makes large AM series skip lids easy to lift. Fits the AM6963 single lid and the AM3460, AM3463 and AM3468 lid pairs.",
+        "Supplied for use with those lids only. Springs, front angle and tube inserts are also sold separately as spares."
+      ],
+      "images": []
+    },
+    {
+      "id": "am-spring-kit-left-hand-spring",
+      "name": "Left Hand Spring - AM Spring Kit",
+      "code": "AMSPRINGLH",
+      "description": [
+        "Replacement left hand spring for the AM Spring Kit on AM series skip lids."
+      ],
+      "images": []
+    },
+    {
+      "id": "am-spring-kit-right-hand-spring",
+      "name": "Right Hand Spring - AM Spring Kit",
+      "code": "AMSPRINGRH",
+      "description": [
+        "Replacement right hand spring for the AM Spring Kit on AM series skip lids."
+      ],
+      "images": []
+    },
+    {
+      "id": "am-spring-kit-front-angle",
+      "name": "Front Angle - AM Spring Kit",
+      "code": "AMSPRINGANGLE",
+      "description": [
+        "Replacement front angle for the AM Spring Kit on AM series skip lids."
+      ],
+      "images": []
+    },
+    {
+      "id": "am-spring-kit-tube-insert-55mm",
+      "name": "55mm Tube Insert - AM Spring Kit",
+      "code": "AMSPRINGTUBE50",
+      "description": [
+        "Replacement 55mm insert tube for the AM Spring Kit on AM series skip lids."
+      ],
+      "images": []
     }
   ]
 }

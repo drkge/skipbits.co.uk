@@ -13,10 +13,12 @@ const featured = FEATURED_CATEGORIES.map((id) => categories.find((category) => c
   (category) => category !== undefined,
 );
 
-// A few photographed parts from different categories for the hero.
-const heroParts = ["skip-lugs", "skip-hinges", "skip-rollers", "trade-waste-lids"]
-  .map((id) => categories.find((category) => category.id === id)?.products.find((product) => product.photos.length))
-  .filter((product) => product !== undefined);
+// Promoted range: castors, shown first as a rotating hero of the photographed ones. Wheels, tyres
+// and fittings from the same collection are left out of the hero for now.
+const castors = categories.find((category) => category.id === "castors-wheels")!;
+const isCastor = (name: string) => /\bcastors?\b/i.test(name) && !/\b(lock|kit)\b/i.test(name);
+const castorProducts = castors.products.filter((product) => isCastor(product.name));
+const castorSlides = castorProducts.filter((product) => product.photos.length);
 
 const groups = GROUPS.map((group) => {
   const inGroup = categories.filter((category) => category.group === group.id);
@@ -31,45 +33,114 @@ const steps = [
 ---
 
 <BaseLayout title={SITE_TITLE}>
-  <section class="border-b border-stone-200 bg-stone-50">
-    <div class="wrap grid items-center gap-12 py-14 lg:grid-cols-[1.1fr_1fr] lg:py-20">
+  <section class="border-b border-stone-200 bg-linear-to-br from-sun-100 via-white to-white" aria-labelledby="castors">
+    <div class="wrap grid items-center gap-10 py-12 lg:grid-cols-[1.1fr_1fr] lg:py-16">
       <div>
-        <p class="eyebrow text-brand-600">Skip &amp; container parts</p>
-        <h1 class="display mt-4 text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
-          Parts for skips, containers <span class="highlight">and bins</span>
-        </h1>
+        <p class="eyebrow text-brand-600">Castors</p>
+        <h2 id="castors" class="display mt-4 text-4xl leading-[1.05] sm:text-5xl">
+          Bin castors <span class="highlight">in stock now</span>
+        </h2>
         <p class="mt-6 max-w-xl text-lg">
-          Rollers, hinges, lugs and door locks, replacement lids, castors and bin spares — {products.length} parts and
-          counting, from the team at {BUSINESS.parent.name}.
+          160mm and 200mm swivel castors, braked and non-brake, plus towing castors for four-wheeled trade waste
+          bins and containers. Call with the size you need and we'll check stock.
         </p>
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href="/collections/" class="btn btn-primary">
-            Browse all parts
+          <a href={castors.href} class="btn btn-primary">
+            Shop {castorProducts.length} castors
             <Icon name="lucide:arrow-right" class="size-5" />
           </a>
           <a href={TEL_HREF} class="btn btn-outline">
             <Icon name="lucide:phone" class="size-5" />
-            {BUSINESS.telephoneDisplay}
+            Call for prices
           </a>
         </div>
       </div>
 
-      <div class="relative">
-        <div class="absolute -inset-3 -rotate-2 rounded-3xl bg-sun-400" aria-hidden="true"></div>
-        <div class="relative grid grid-cols-2 gap-3 rounded-2xl bg-white p-3 shadow-xl shadow-stone-900/10">
-          {
-            heroParts.map((product, i) => (
-              <a href={product.href} class="overflow-hidden rounded-xl border border-stone-100 hover:border-stone-300">
-                <ProductImage
-                  image={product.photos[0]}
-                  alt={product.name}
-                  sizes="(min-width: 1024px) 260px, 45vw"
-                  loading={i < 2 ? "eager" : "lazy"}
-                />
-              </a>
-            ))
-          }
-        </div>
+      {
+        castorSlides.length > 0 && (
+          <div class="mx-auto w-full max-w-md" data-carousel aria-roledescription="carousel" aria-label="Castors">
+            <div class="relative">
+            <div class="absolute -inset-3 rotate-2 rounded-3xl bg-sun-400" aria-hidden="true"></div>
+            <div class="relative aspect-square overflow-hidden rounded-2xl bg-white shadow-xl shadow-stone-900/10">
+              {castorSlides.map((product, i) => (
+                <a
+                  href={product.href}
+                  class="absolute inset-0 flex flex-col transition-opacity duration-700"
+                  style={i === 0 ? undefined : "opacity:0"}
+                  aria-hidden={i === 0 ? undefined : "true"}
+                  tabindex={i === 0 ? undefined : -1}
+                  aria-roledescription="slide"
+                  aria-label={`${i + 1} of ${castorSlides.length}: ${product.name}`}
+                  data-slide
+                >
+                  <span class="flex min-h-0 flex-1 items-center justify-center p-6">
+                    <ProductImage
+                      image={product.photos[0]}
+                      alt={product.name}
+                      sizes="(min-width: 1024px) 380px, 80vw"
+                      loading={i === 0 ? "eager" : "lazy"}
+                      class="h-full p-0"
+                    />
+                  </span>
+                  <span class="flex items-end justify-between gap-4 border-t border-stone-100 px-5 py-4 text-ink">
+                    <span>
+                      {product.code && <span class="block font-mono text-xs text-stone-500">{product.code}</span>}
+                      <span class="block font-semibold">{product.name}</span>
+                    </span>
+                    <Icon name="lucide:arrow-right" class="size-5 shrink-0 text-brand-600" />
+                  </span>
+                </a>
+              ))}
+            </div>
+            </div>
+            {castorSlides.length > 1 && (
+              <div class="mt-7 flex items-center justify-center gap-4">
+                <button type="button" class="rounded-full p-2 text-ink hover:bg-stone-100" aria-label="Previous castor" data-prev>
+                  <Icon name="lucide:chevron-left" class="size-5" />
+                </button>
+                <div class="flex flex-wrap justify-center gap-2">
+                  {castorSlides.map((product, i) => (
+                    <button
+                      type="button"
+                      class="size-2.5 rounded-full bg-stone-300 aria-current:bg-brand-600"
+                      aria-label={`Show ${product.name}`}
+                      aria-current={i === 0 ? "true" : undefined}
+                      data-dot={i}
+                    />
+                  ))}
+                </div>
+                <button type="button" class="rounded-full p-2 text-ink hover:bg-stone-100" aria-label="Next castor" data-next>
+                  <Icon name="lucide:chevron-right" class="size-5" />
+                </button>
+              </div>
+            )}
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="border-b border-stone-200 bg-stone-50">
+    <div class="wrap flex flex-col gap-8 py-10 lg:flex-row lg:items-center lg:justify-between lg:py-12">
+      <div class="max-w-3xl">
+        <p class="eyebrow text-brand-600">Skip &amp; container parts</p>
+        <h1 class="display mt-3 text-3xl leading-[1.1] sm:text-4xl">
+          Parts for skips, containers <span class="highlight">and bins</span>
+        </h1>
+        <p class="mt-4 text-lg">
+          Rollers, hinges, lugs and door locks, replacement lids, castors and bin spares — {products.length} parts and
+          counting, from the team at {BUSINESS.parent.name}.
+        </p>
+      </div>
+      <div class="flex shrink-0 flex-col gap-3 sm:flex-row">
+        <a href="/collections/" class="btn btn-primary">
+          Browse all parts
+          <Icon name="lucide:arrow-right" class="size-5" />
+        </a>
+        <a href={TEL_HREF} class="btn btn-outline">
+          <Icon name="lucide:phone" class="size-5" />
+          {BUSINESS.telephoneDisplay}
+        </a>
       </div>
     </div>
   </section>
@@ -131,3 +202,38 @@ const steps = [
 
   <ContactBand />
 </BaseLayout>
+
+<script>
+  // Castor hero: crossfade through the slides every few seconds. Pauses while hovered or
+  // focused, and doesn't advance on its own for visitors who prefer reduced motion.
+  const carousel = document.querySelector<HTMLElement>("[data-carousel]");
+  if (carousel) {
+    const slides = [...carousel.querySelectorAll<HTMLAnchorElement>("[data-slide]")];
+    const dots = [...carousel.querySelectorAll<HTMLButtonElement>("[data-dot]")];
+    let current = 0;
+    let paused = false;
+
+    const show = (next: number) => {
+      current = (next + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const on = i === current;
+        slide.style.opacity = on ? "1" : "0";
+        slide.toggleAttribute("aria-hidden", !on);
+        slide.tabIndex = on ? 0 : -1;
+      });
+      dots.forEach((dot, i) => dot.toggleAttribute("aria-current", i === current));
+    };
+
+    carousel.querySelector("[data-prev]")?.addEventListener("click", () => show(current - 1));
+    carousel.querySelector("[data-next]")?.addEventListener("click", () => show(current + 1));
+    dots.forEach((dot, i) => dot.addEventListener("click", () => show(i)));
+    for (const [on, off] of [["mouseenter", "mouseleave"], ["focusin", "focusout"]]) {
+      carousel.addEventListener(on, () => (paused = true));
+      carousel.addEventListener(off, () => (paused = false));
+    }
+
+    if (slides.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setInterval(() => !paused && !document.hidden && show(current + 1), 4000);
+    }
+  }
+</script>

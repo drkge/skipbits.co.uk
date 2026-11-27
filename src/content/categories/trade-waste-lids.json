@@ -503,6 +503,19 @@
       "images": [
         "1100-litre-trade-waste-container-lid.jpg"
       ]
+    },
+    {
+      "id": "1100l-trade-waste-lid-1239mm-x-952mm-ml1120",
+      "name": "1100L Trade Waste Lid - 1239mm x 952mm (Storm & Straight)",
+      "code": "ML1120",
+      "fits": [
+        "1100L"
+      ],
+      "description": [
+        "Flat lid for Storm and Straight 1100 litre bins, 952mm x 1239mm.",
+        "A high dome and deep ribbing give it strength, the front face is angled so rain runs off, and a recessed handle makes it easy to open. It takes a CCE lock, has 4 hinge lugs and can carry a custom name plate."
+      ],
+      "images": []
     }
   ]
 }

@@ -67,6 +67,32 @@
       "images": [
         "door-lid-for-rels-skips.jpg"
       ]
+    },
+    {
+      "id": "rel-lid-set-with-steelwork-1960mm-x-1779mm",
+      "name": "REL & Skip Lid Set with Steelwork - 1960mm x 1779mm",
+      "code": "SETR7035-40",
+      "alsoIn": [
+        "skip-lids"
+      ],
+      "description": [
+        "Two-section folding lid set for rear end loader containers and skips, supplied built up on a welded steel frame with hinge rods, chain and handle.",
+        "The overlapping sections keep it watertight, and the front section can be opened on its own for quick access. Also sold as the lid pair only (RJ7035 and RK7040)."
+      ],
+      "images": []
+    },
+    {
+      "id": "rel-lid-set-with-steelwork-2179mm-x-1779mm",
+      "name": "REL & Skip Lid Set with Steelwork - 2179mm x 1779mm",
+      "code": "SETR7035-48",
+      "alsoIn": [
+        "skip-lids"
+      ],
+      "description": [
+        "Longer two-section folding lid set for rear end loader containers and skips, supplied built up on a welded steel frame with hinge rods, chain and handle.",
+        "The overlapping sections keep it watertight, and the front section can be opened on its own for quick access. Also sold as the lid pair only (RJ7035 and RK7048)."
+      ],
+      "images": []
     }
   ]
 }
