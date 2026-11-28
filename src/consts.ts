@@ -88,4 +88,5 @@ export const OUR_SITES = [
   { name: "Caledonia Containers", href: "https://caledoniacontainers.co.uk/", blurb: "Skip and container manufacturing and repairs" },
   { name: "Dusty Bins", href: "https://dustybins.co.uk/", blurb: "Recycling bins, litter bins and wheelie bins" },
   { name: "Skip Bits", href: "https://skipbits.co.uk/", blurb: "Skip and container parts, lids and bin spares" },
+  { name: "Wheelie Bin Castors", href: "https://wheeliebincastors.co.uk/", blurb: "160mm and 200mm replacement castors for wheelie bins" },
 ];
