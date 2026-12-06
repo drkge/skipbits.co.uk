@@ -1,6 +1,6 @@
 {
   "title": "Rear End Loader (REL) Lids",
-  "description": "Lids and folding fronts for rear end loader containers.",
+  "description": "Lids, doors and lid sets for rear end loader (REL) containers and skips, including overlapping doors and lid sets with steelwork. Call or email for a price.",
   "group": "lids",
   "order": 21,
   "goesWith": [
@@ -71,6 +71,7 @@
     {
       "id": "rel-lid-set-with-steelwork-1960mm-x-1779mm",
       "name": "REL & Skip Lid Set with Steelwork - 1960mm x 1779mm",
+      "metaTitle": "REL & Skip Lid Set 1960 x 1779mm (SETR7035-40)",
       "code": "SETR7035-40",
       "alsoIn": [
         "skip-lids"
@@ -84,6 +85,7 @@
     {
       "id": "rel-lid-set-with-steelwork-2179mm-x-1779mm",
       "name": "REL & Skip Lid Set with Steelwork - 2179mm x 1779mm",
+      "metaTitle": "REL & Skip Lid Set 2179 x 1779mm (SETR7035-48)",
       "code": "SETR7035-48",
       "alsoIn": [
         "skip-lids"

@@ -12,6 +12,7 @@
     {
       "id": "1700l-recycling-lid-1634mm-x-1141mm-rubber-rosettes",
       "name": "1700L Recycling Lid - 1634mm x 1141mm (Rubber Rosettes)",
+      "metaTitle": "1700L Recycling Lid, Rubber Rosettes",
       "code": "MS1700RM-ROS",
       "description": [
         "Increase your storage efficiency with our high dome containers, designed to resist sagging in temperatures up to 50°C. The deep ribbing adds exceptional strength, while the 3 hinge lugs provide extra support. And with its stackable design, shipping multiple containers is now more cost-effective.",
@@ -81,6 +82,7 @@
     {
       "id": "1100l-recycling-lid-with-open-aperture-1218mm-x-974mm",
       "name": "1100L Recycling lid with open aperture - 1218mm x 974mm",
+      "metaTitle": "1100L Recycling Lid, Open Aperture (MG1100RM)",
       "code": "MG1100RM",
       "description": [
         "Maximize your recycling with the 1100L Recycling lid. Designed with an open aperture, high dome and deep ribbing, it's built to withstand temperatures up to 50°C and resist sagging. The lid fits both plastic and metal bins, with channels to drain rainwater and handle slots for easy opening. Security is ensured with patented CCE lock compatibility and 3 hinge lugs for added strength.",
@@ -287,6 +289,7 @@
     {
       "id": "500-litre-660-litre-recycling-lid-with-plastic-flap",
       "name": "500 litre / 660 litre Recycling lid with plastic flap",
+      "metaTitle": "500/660L Recycling Lid, Plastic Flap",
       "code": "ML0660RM-FLA",
       "description": [
         "Introducing our 500 litre / 660 litre Recycling lid with plastic flap. Made with a vandal proof flap, this lid offers added security and cost-effectiveness with its interchangeable, lockable feature. The inclined front face eliminates water retention, while the high dome and deep ribbing provide exceptional strength. Plus, its nested design and option for recycled material make for efficient and eco-friendly shipping.",
@@ -507,6 +510,7 @@
     {
       "id": "1100l-trade-waste-lid-1239mm-x-952mm-ml1120",
       "name": "1100L Trade Waste Lid - 1239mm x 952mm (Storm & Straight)",
+      "metaTitle": "1100L Storm & Straight Bin Lid (ML1120)",
       "code": "ML1120",
       "fits": [
         "1100L"

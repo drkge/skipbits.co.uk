@@ -11,6 +11,7 @@
     {
       "id": "1100l-trade-waste-lid-1237mm-x-977mm-saracen-lid",
       "name": "1100L Trade Waste Lid - 1237mm x 977mm (Saracen Lid)",
+      "metaTitle": "1100L Saracen Trade Waste Lid (CE4939)",
       "code": "CE4939",
       "description": [
         "Upgrade your waste management system with the 1100L Trade Waste Lid. This 1237mm x 977mm lid comes equipped with handle slots for easy operation and patented CCE lock for added security. Its extra strong hinges and nestable design make it a cost-effective and efficient solution. Plus, the prop sockets located at the rear allow for easy propping open.",
@@ -29,6 +30,7 @@
     {
       "id": "skip-lid-slave-835mm-x-1604mm",
       "name": "SKIP Lid Slave - 835mm x 1604mm",
+      "metaDescription": "Skip lid slave AM3463 SM, 835mm x 1604mm. Overlapping, watertight pair of lids for symmetrical skips. Call or email for price and availability.",
       "code": "AM3463 SM",
       "description": [
         "The Skip Lid Slave is a versatile solution for bulk waste transport. Its overlapping pair prevents water ingress, while the moulded-in handles and 3 hinge lugs per lid ensure optimal strength. Personalize with a custom name plate and easily open and close by hand or with a spring system. Save on freight costs with its nestable design.",
@@ -59,6 +61,7 @@
     {
       "id": "skip-lid-slave-927mm-x-1732mm",
       "name": "Skip Lid Master - 927mm x 1732mm",
+      "metaDescription": "Skip lid master AM3468 MM, 927mm x 1732mm. Overlapping, watertight pair of lids for symmetrical skips. Call or email for price and availability.",
       "code": "AM3468 MM",
       "description": [
         "The Skip Lid Slave is a versatile solution for bulk waste transport. Its overlapping pair prevents water ingress, while the moulded-in handles and 3 hinge lugs per lid ensure optimal strength. Personalize with a custom name plate and easily open and close by hand or with a spring system. Save on freight costs with its nestable design.",
@@ -119,6 +122,7 @@
     {
       "id": "skip-lid-slave-926mm-x-1522mm",
       "name": "SKIP Lid Slave - 926mm x 1522mm",
+      "metaDescription": "Skip lid slave AM3460 SM, 926mm x 1522mm. Overlapping, watertight pair with the master lid for symmetrical skips. Call or email for price and availability.",
       "code": "AM3460 SM",
       "description": [
         "The SKIP Lid Slave offers maximum strength with 5 ribs per lid and 'kiss-off' areas, plus 3 hinge lugs for optimal performance. Moulded-in handles provide ease of opening, and a nestable design allows for cost-effective freight. Personalize with a custom name plate.",
@@ -131,6 +135,7 @@
     {
       "id": "skip-lid-master-891mm-x-1522mm",
       "name": "SKIP Lid Master - 891mm x 1522mm",
+      "metaDescription": "Skip lid master AM3460 MM, 891mm x 1522mm. Overlapping, watertight pair with the slave lid for symmetrical skips. Call or email for price and availability.",
       "code": "AM3460 MM",
       "description": [
         "The SKIP Lid Slave offers maximum strength with 5 ribs per lid and 'kiss-off' areas, plus 3 hinge lugs for optimal performance. Moulded-in handles provide ease of opening, and a nestable design allows for cost-effective freight. Personalize with a custom name plate.",
@@ -155,6 +160,7 @@
     {
       "id": "1700-trade-waste-container-lid",
       "name": "1700L Trade Waste Container Lid - 1634mm x 1136mm",
+      "metaTitle": "1700L Trade Waste Container Lid (MS1700)",
       "code": "MS1700",
       "description": [
         "The 1700L Trade Waste Container Lid is a durable and versatile solution for trade waste management. With a high dome design that resists sagging in temperatures up to 50°C, it also features convenient handle slots for easy opening and deep ribbing for exceptional strength. Personalize it with a custom name plate and benefit from its 3 hinge lugs designed for extra strength.",

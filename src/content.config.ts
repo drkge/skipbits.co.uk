@@ -12,6 +12,10 @@ const product = z.object({
   /** Sets the page URL (/products/<id>/). Keep it unique and don't change it once live. */
   id: slug,
   name: z.string(),
+  /** Search result title, if the name and code are too long. Keep it under 50 characters (" | Skip Bits" is added). */
+  metaTitle: z.string().max(48).optional(),
+  /** Search result description, 120 to 155 characters. Defaults to the first paragraph, shortened. */
+  metaDescription: z.string().min(120).max(160).optional(),
   /** Part number / SKU, shown on the tile and in enquiries. */
   code: z.string().optional(),
   /** For parts sold in several versions, e.g. left and right hand. */

@@ -49,3 +49,25 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  # Tell Bing (and other IndexNow search engines) about the site's pages
+  # straight after each deploy, rather than waiting for them to crawl.
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    env:
+      HOST: skipbits.co.uk
+      KEY: f4ed7e4394f20f0058b7dbc4f6075fd4
+    steps:
+      - name: Submit sitemap URLs to IndexNow
+        run: |
+          sleep 60
+          urls=$(curl -fsSL "https://$HOST/sitemap-index.xml" \
+            | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' \
+            | xargs -n1 curl -fsSL | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g')
+          echo "Submitting $(echo "$urls" | wc -l) URLs"
+          jq -n --arg host "$HOST" --arg key "$KEY" --arg urls "$urls" \
+            '{host: $host, key: $key, keyLocation: "https://\($host)/\($key).txt", urlList: ($urls | split("\n") | map(select(length > 0)))}' \
+            | curl -sS -o /dev/null -w "IndexNow responded %{http_code}\n" --fail-with-body \
+                -H "Content-Type: application/json; charset=utf-8" \
+                --data-binary @- https://api.indexnow.org/indexnow

@@ -1,6 +1,6 @@
 {
   "title": "Front End Loader (FEL) Lids",
-  "description": "Lids for front end loader containers.",
+  "description": "Replacement lids for front end loader (FEL) containers, from 640 x 1201mm to 1862 x 1439mm, including recycling lids with rubber flaps and lid-in-lid designs.",
   "group": "lids",
   "order": 20,
   "goesWith": [
@@ -65,6 +65,7 @@
     {
       "id": "rel-folding-rear-1779mm-x-1063mm",
       "name": "REL Folding Rear - 1779mm x 1063mm",
+      "metaDescription": "REL folding rear lid RK7040, 1779mm x 1063mm. One of a pair of lids for rear end loader containers and skips. Call or email for price and availability.",
       "code": "RK7040",
       "description": [
         "The REL Folding Front is a durable and watertight option for your storage needs. Its unique ribbed shape allows for efficient rain water evacuation, while the customisable name plate adds a personalised touch. With a nestable design and folding lids, handling and shipping is made more cost-effective. Plus, multiple ribs and 'kiss-off' points ensure optimal strength.",
@@ -80,6 +81,7 @@
     {
       "id": "rel-folding-front-1779mm-x-897mm",
       "name": "REL Folding Front - 1779mm x 897mm",
+      "metaDescription": "REL folding front lid RJ7035, 1779mm x 897mm. One of a pair of lids for rear end loader containers and skips. Call or email for price and availability.",
       "code": "RJ7035",
       "description": [
         "The REL Folding Front is a durable and watertight option for your storage needs. Its unique ribbed shape allows for efficient rain water evacuation, while the customisable name plate adds a personalised touch. With a nestable design and folding lids, handling and shipping is made more cost-effective. Plus, multiple ribs and 'kiss-off' points ensure optimal strength.",
@@ -107,6 +109,7 @@
     {
       "id": "fel-recycling-934mm-x-1430mm",
       "name": "FEL Recycling Lid with rubber flap- 934mm x 1430mm",
+      "metaTitle": "FEL Recycling Lid, Rubber Flap (AR3757DMF)",
       "code": "AR3757DMF",
       "description": [
         "Improve your recycling process with FEL Recycling - 934mm x 1430mm. Made for German FEL containers, this product features an easy-to-lift rubber flap for paper collection, a moulded-in handle for effortless opening and closing, and a nestable design for cost-effective shipping. With 5 ribs and 3 hinge lugs for maximum strength, streamline your recycling efforts today.",
@@ -161,6 +164,7 @@
     {
       "id": "front-end-loader-953mm-x-1442mm",
       "name": "Front End Loader - 953mm x 1442mm",
+      "metaDescription": "Front end loader lid FO3757SM, 953mm x 1442mm, with 5 ribs and 3 hinge lugs. Overlaps its partner to form a watertight pair. Call or email for price.",
       "code": "FO3757SM",
       "description": [
         "Maximize your efficiency with our Front End Loader - perfectly designed with 3 hinge lugs and 5 ribs for maximum strength. Its nestable design allows for cost-effective freight, while moulded-in handles make it easy to open and close. The sloped back hinge provides extra durability. Dimensions: 933mm x 1442mm.",
@@ -173,6 +177,7 @@
     {
       "id": "front-end-loader-933mm-x-1442mm",
       "name": "Front End Loader - 933mm x 1442mm",
+      "metaDescription": "Front end loader lid FO3757MM, 933mm x 1442mm, with 5 ribs and 3 hinge lugs. Overlaps its partner to form a watertight pair. Call or email for price.",
       "code": "FO3757MM",
       "description": [
         "Maximize your efficiency with our Front End Loader - perfectly designed with 3 hinge lugs and 5 ribs for maximum strength. Its nestable design allows for cost-effective freight, while moulded-in handles make it easy to open and close. The sloped back hinge provides extra durability. Dimensions: 933mm x 1442mm.",

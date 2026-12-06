@@ -1,6 +1,6 @@
 {
   "title": "Bin Locks & Keys",
-  "description": "Locks, keys and catch plates for trade waste bins.",
+  "description": "Locks, keys and catch plates for trade waste bins: Press 2 Lock, gravity, slam and lever locks, 50mm and 60mm locks with straight or hooked pawls.",
   "group": "bin-spares",
   "order": 24,
   "goesWith": [
@@ -81,6 +81,7 @@
     {
       "id": "guide-plate-for-press-2-lock-if-brought-individually",
       "name": "Guide Plate for Press 2 Lock (if bought individually)",
+      "metaTitle": "Guide Plate for Press 2 Lock (NL29)",
       "code": "NL29",
       "description": [],
       "images": []
