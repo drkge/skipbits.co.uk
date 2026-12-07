@@ -73,8 +73,6 @@ const jsonLd = {
 <meta name="theme-color" content="#ffffff" />
 
 <!-- Google Analytics (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-KVYSL6BRV9"
-></script>
 <script is:inline>
   window.dataLayer = window.dataLayer || [];
   function gtag() {
@@ -108,11 +106,20 @@ const jsonLd = {
 
 <!-- Microsoft Clarity -->
 <script is:inline>
-  if (isLiveSite) (function (c, l, a, r, i, t, y) {
-    c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
-    t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
-    y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-  })(window, document, "clarity", "script", "z0trblw75o");
+  // Google Analytics and Clarity load once the page has finished loading, so they
+  // don't compete with its images and fonts on slow mobile connections. Anything
+  // sent before then waits in their queues.
+  if (isLiveSite) {
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    addEventListener("load", function () {
+      ["https://www.googletagmanager.com/gtag/js?id=G-KVYSL6BRV9", "https://www.clarity.ms/tag/z0trblw75o"].forEach(function (src) {
+        var script = document.createElement("script");
+        script.async = true;
+        script.src = src;
+        document.head.appendChild(script);
+      });
+    });
+  }
 </script>
 
 <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />

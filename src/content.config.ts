@@ -47,6 +47,8 @@ const categories = defineCollection({
     order: z.number(),
     /** Categories whose parts are often ordered alongside these (by file name). Linked from product and category pages. */
     goesWith: z.array(slug).default([]),
+    /** Optional pointer to a related site, shown under the description. */
+    seeAlso: z.object({ text: z.string(), label: z.string(), href: z.string().url() }).optional(),
     products: z.array(product),
   }),
 });

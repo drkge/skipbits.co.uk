@@ -88,7 +88,7 @@ const socialImage = product.photos[0] ? (await getImage({ src: product.photos[0]
                   aria-label={`Show photo ${i + 1} of ${product.photos.length}`}
                   data-index={i}
                 >
-                  <ProductImage image={photo} alt="" sizes="120px" widths={[120, 240]} />
+                  <ProductImage image={photo} alt={`${product.name}, photo ${i + 1}`} sizes="120px" widths={[120, 240]} />
                 </button>
               </li>
             ))}
@@ -174,14 +174,74 @@ const socialImage = product.photos[0] ? (await getImage({ src: product.photos[0]
       </div>
 
       {
-        product.description.length > 0 && (
+        product.description.length > 0 ? (
           <div class="mt-8 max-w-prose space-y-4 text-[1.0625rem] leading-relaxed">
             {product.description.map((paragraph) => (
               <p>{paragraph}</p>
             ))}
           </div>
+        ) : (
+          <p class="mt-8 max-w-prose text-[1.0625rem] leading-relaxed">
+            The {product.name} is part of our {category.title} range. {category.description}
+          </p>
         )
       }
+
+      {/* Plain facts from the product data, so every page answers the basic buyer questions. */}
+      <section class="mt-8 max-w-prose" aria-labelledby="part-details">
+        <h2 id="part-details" class="text-lg font-semibold text-ink">Part details</h2>
+        <dl class="mt-3 divide-y divide-stone-100 border-y border-stone-100 text-sm">
+          <div class="grid grid-cols-[9rem_1fr] gap-4 py-2.5">
+            <dt class="font-semibold text-ink">Part</dt>
+            <dd class="text-stone-600">{product.name}</dd>
+          </div>
+          {
+            product.code && (
+              <div class="grid grid-cols-[9rem_1fr] gap-4 py-2.5">
+                <dt class="font-semibold text-ink">Part code</dt>
+                <dd class="font-mono text-stone-600">{product.code}</dd>
+              </div>
+            )
+          }
+          <div class="grid grid-cols-[9rem_1fr] gap-4 py-2.5">
+            <dt class="font-semibold text-ink">Range</dt>
+            <dd class="text-stone-600">
+              <a href={category.href} class="text-brand-600 hover:underline">{category.title}</a>, in {group.title.toLowerCase()}
+            </dd>
+          </div>
+          {
+            product.options && (
+              <div class="grid grid-cols-[9rem_1fr] gap-4 py-2.5">
+                <dt class="font-semibold text-ink">{product.options.name}</dt>
+                <dd class="text-stone-600">
+                  {product.options.choices.length} to choose from: {product.options.choices.map((choice) => choice.name).join(", ")}
+                </dd>
+              </div>
+            )
+          }
+          {
+            product.fits.length > 0 && (
+              <div class="grid grid-cols-[9rem_1fr] gap-4 py-2.5">
+                <dt class="font-semibold text-ink">Fits</dt>
+                <dd class="text-stone-600">{product.fits.join(", ")} bins</dd>
+              </div>
+            )
+          }
+          <div class="grid grid-cols-[9rem_1fr] gap-4 py-2.5">
+            <dt class="font-semibold text-ink">How to order</dt>
+            <dd class="text-stone-600">
+              Call {BUSINESS.telephoneDisplay} or email {BUSINESS.email} with the part code and quantity for a price and
+              availability.
+            </dd>
+          </div>
+          <div class="grid grid-cols-[9rem_1fr] gap-4 py-2.5">
+            <dt class="font-semibold text-ink">Supplied by</dt>
+            <dd class="text-stone-600">
+              Skip Bits, part of {BUSINESS.legalName}, {BUSINESS.address.locality}, {BUSINESS.address.region}
+            </dd>
+          </div>
+        </dl>
+      </section>
     </div>
   </div>
 

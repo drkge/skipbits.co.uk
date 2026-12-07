@@ -15,6 +15,7 @@ export type Category = {
   href: string;
   title: string;
   description: string;
+  seeAlso?: { text: string; label: string; href: string };
   group: string;
   order: number;
   /** Products whose file is this category. */

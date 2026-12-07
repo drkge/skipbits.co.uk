@@ -3,6 +3,11 @@
   "description": "Castors, wheels and tyres for wheelie bins and four-wheeled containers.",
   "group": "bin-spares",
   "order": 26,
+  "seeAlso": {
+    "text": "For 160mm and 200mm replacement castors for four-wheeled bins, see",
+    "label": "Wheelie Bin Castors",
+    "href": "https://wheeliebincastors.co.uk/"
+  },
   "goesWith": [
     "bin-spares",
     "trade-waste-lids"

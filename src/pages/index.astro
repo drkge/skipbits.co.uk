@@ -79,6 +79,7 @@ const steps = [
                       alt={product.name}
                       sizes="(min-width: 1024px) 380px, 80vw"
                       loading={i === 0 ? "eager" : "lazy"}
+                      fetchpriority={i === 0 ? "high" : undefined}
                       class="h-full p-0"
                     />
                   </span>

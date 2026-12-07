@@ -11,10 +11,12 @@ interface Props {
   sizes: string;
   widths?: number[];
   loading?: "eager" | "lazy";
+  /** "high" for the main image at the top of a page, so the browser fetches it first. */
+  fetchpriority?: "high" | "low" | "auto";
   class?: string;
 }
 
-const { image, alt, sizes, widths = [240, 360, 480, 720], loading = "lazy", class: className } = Astro.props;
+const { image, alt, sizes, widths = [240, 360, 480, 720], loading = "lazy", fetchpriority, class: className } = Astro.props;
 // Smaller copies where they help, plus the full-size original so high-DPI
 // screens get every pixel the photo has. Never ask for more than the source.
 const usable = image ? [...new Set([...widths.filter((w) => w < image.width), image.width])] : [];
@@ -29,6 +31,7 @@ const usable = image ? [...new Set([...widths.filter((w) => w < image.width), im
         widths={usable}
         sizes={sizes}
         loading={loading}
+        fetchpriority={fetchpriority}
         class="size-full object-contain"
         style={`max-width: ${image.width}px; max-height: ${image.height}px`}
         data-photo
