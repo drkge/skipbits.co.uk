@@ -15,9 +15,6 @@
         "name": "Type",
         "choices": [
           {
-            "name": "M2"
-          },
-          {
             "name": "M8"
           },
           {
