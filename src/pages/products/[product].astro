@@ -206,7 +206,7 @@ const socialImage = product.photos[0] ? (await getImage({ src: product.photos[0]
           <div class="grid grid-cols-[7rem_minmax(0,1fr)] sm:grid-cols-[9rem_minmax(0,1fr)] gap-4 py-2.5">
             <dt class="font-semibold text-ink">Range</dt>
             <dd class="text-stone-600">
-              <a href={category.href} class="text-brand-600 hover:underline">{category.title}</a>, in {group.title.toLowerCase()}
+              <a href={category.href} class="text-brand-600 underline underline-offset-2 hover:text-brand-700">{category.title}</a>, in {group.title.toLowerCase()}
             </dd>
           </div>
           {

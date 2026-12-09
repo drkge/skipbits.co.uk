@@ -6,9 +6,12 @@ import type { Product } from "@/lib/catalog";
 interface Props {
   product: Product;
   loading?: "eager" | "lazy";
+  /** Use h2 where the cards sit straight under the page h1. */
+  headingLevel?: 2 | 3;
 }
 
-const { product, loading } = Astro.props;
+const { product, loading, headingLevel = 3 } = Astro.props;
+const Heading = headingLevel === 2 ? "h2" : "h3";
 const options = product.options && `${product.options.choices.length} options`;
 const codes = [product.code, options].filter(Boolean).join(" · ");
 ---
@@ -27,11 +30,11 @@ const codes = [product.code, options].filter(Boolean).join(" · ");
   />
   <div class="flex flex-1 flex-col p-4">
     {codes && <p class="code">{codes}</p>}
-    <h3 class="mt-1 text-[0.95rem] leading-snug font-semibold">
+    <Heading class="mt-1 text-[0.95rem] leading-snug font-semibold">
       <a href={product.href} class="after:absolute after:inset-0 hover:text-brand-600">
         {product.name}
       </a>
-    </h3>
+    </Heading>
     {
       product.fits.length > 0 && (
         <p class="mt-2 text-xs text-stone-500">Fits {product.fits.join(", ")}</p>

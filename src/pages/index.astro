@@ -70,7 +70,7 @@ const steps = [
                   aria-hidden={i === 0 ? undefined : "true"}
                   tabindex={i === 0 ? undefined : -1}
                   aria-roledescription="slide"
-                  aria-label={`${i + 1} of ${castorSlides.length}: ${product.name}`}
+                  aria-label={`${i + 1} of ${castorSlides.length}: ${product.code ? `${product.code} ` : ""}${product.name}`}
                   data-slide
                 >
                   <span class="flex min-h-0 flex-1 items-center justify-center p-6">
@@ -99,15 +99,17 @@ const steps = [
                 <button type="button" class="rounded-full p-2 text-ink hover:bg-stone-100" aria-label="Previous castor" data-prev>
                   <Icon name="lucide:chevron-left" class="size-5" />
                 </button>
-                <div class="flex flex-wrap justify-center gap-2">
+                <div class="flex flex-wrap justify-center">
                   {castorSlides.map((product, i) => (
                     <button
                       type="button"
-                      class="size-2.5 rounded-full bg-stone-300 aria-current:bg-brand-600"
+                      class="group grid size-6 place-items-center rounded-full"
                       aria-label={`Show ${product.name}`}
                       aria-current={i === 0 ? "true" : undefined}
                       data-dot={i}
-                    />
+                    >
+                      <span class="size-2.5 rounded-full bg-stone-300 group-aria-[current=true]:bg-brand-600" aria-hidden="true" />
+                    </button>
                   ))}
                 </div>
                 <button type="button" class="rounded-full p-2 text-ink hover:bg-stone-100" aria-label="Next castor" data-next>
@@ -222,7 +224,7 @@ const steps = [
         slide.toggleAttribute("aria-hidden", !on);
         slide.tabIndex = on ? 0 : -1;
       });
-      dots.forEach((dot, i) => dot.toggleAttribute("aria-current", i === current));
+      dots.forEach((dot, i) => (i === current ? dot.setAttribute("aria-current", "true") : dot.removeAttribute("aria-current")));
     };
 
     carousel.querySelector("[data-prev]")?.addEventListener("click", () => show(current - 1));

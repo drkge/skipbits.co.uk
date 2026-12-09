@@ -74,7 +74,7 @@ const itemList = {
                 class="flex justify-between gap-2 rounded-md px-3 py-2 hover:bg-stone-100 aria-[current=page]:bg-sun-100 aria-[current=page]:font-semibold aria-[current=page]:text-ink"
               >
                 {sibling.title}
-                <span class="text-stone-400">{sibling.products.length}</span>
+                <span class="text-stone-600">{sibling.products.length}</span>
               </a>
             </li>
           ))
@@ -108,7 +108,7 @@ const itemList = {
       }
 
       <div class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4" data-grid>
-        {category.products.map((product, i) => <ProductCard product={product} loading={i < 4 ? "eager" : "lazy"} />)}
+        {category.products.map((product, i) => <ProductCard product={product} loading={i < 4 ? "eager" : "lazy"} headingLevel={2} />)}
       </div>
 
       {
