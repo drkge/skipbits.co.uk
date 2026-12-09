@@ -1,6 +1,6 @@
 {
   "title": "Skip Accessories",
-  "description": "Tailboard fittings, forkets, bolts and other skip accessories.",
+  "description": "Tailboard fittings, forkets, pins, rope hooks, lashing rings, chains, hinges and spring kits for skips. Over 25 skip accessories in stock.",
   "group": "skip-parts",
   "order": 17,
   "goesWith": [
@@ -241,6 +241,7 @@
     {
       "id": "strap-hinge",
       "name": "Strap Hinge",
+      "metaDescription": "Weld-on strap hinge for skip doors, tailboards and lids, in three lengths (BFD6317, BFD6571 and BFD7517). Call or email Skip Bits for a price.",
       "options": {
         "name": "Length",
         "choices": [
@@ -296,6 +297,7 @@
     {
       "id": "am-spring-kit-front-angle",
       "name": "Front Angle - AM Spring Kit",
+      "metaDescription": "Replacement front angle (AMSPRINGANGLE) for the AM Spring Kit on AM series skip lids. Call or email Skip Bits for a price and availability.",
       "code": "AMSPRINGANGLE",
       "description": [
         "Replacement front angle for the AM Spring Kit on AM series skip lids."

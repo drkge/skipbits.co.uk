@@ -52,6 +52,7 @@
     {
       "id": "1100l-recycling-lid-1218mm-x-974mm-1",
       "name": "1100L Recycling Lid - 1218mm x 974mm",
+      "metaTitle": "1100L Recycling Lid 1218 x 974mm MG1100RM-FLA",
       "code": "MG1100RM-FLA",
       "description": [
         "The 1100L Recycling Lid - 1218mm x 974mm is a durable and versatile solution for waste management. Its rubber flap allows for easy paper collection while the high dome resists sagging in high temperatures. The lid features channels for rainwater evacuation, handle slots for easy opening, and 3 hinge lugs for extra strength. It also accepts a patented CCE lock for added security.",
@@ -67,6 +68,7 @@
     {
       "id": "1100l-recycling-lid-1218mm-x-974mm",
       "name": "1100L Recycling Lid - 1218mm x 974mm",
+      "metaTitle": "1100L Recycling Lid 1218 x 974mm MG1100RM-BSA",
       "code": "MG1100RM-BSA",
       "description": [
         "Constructed for durability and strength, the 1100L Recycling Lid is designed to fit both plastic and metal bins. Its high dome resists sagging in high temperatures, while channeling rainwater for efficient evacuation. Equipped with handle slots and a patented CCE lock, this lid is perfect for secure, easy opening.",
@@ -113,6 +115,7 @@
     {
       "id": "1100-litre-recycling-lid-with-brushes-1",
       "name": "1100 Litre Recycling lid with brushes",
+      "metaTitle": "1100L Recycling Lid with Brushes ML1100RM-BSA",
       "code": "ML1100RM-BSA",
       "description": [
         "The 1100 Litre Recycling lid with brushes features a vandal proof flap that can be easily swapped for different applications. The inclined front face prevents water build-up, while the lockable flap adds extra security. The black base lid with coloured flap saves costs and the nestable design allows for affordable shipping. Made with a high dome and deep ribbing, this lid is exceptionally strong. Plus, the base lid can be made with recycled material for added sustainability.",
@@ -339,6 +342,7 @@
     {
       "id": "770-litre-recycling-lid-with-brushes-1",
       "name": "770 / 820 litre Recycling lid with brushes",
+      "metaTitle": "770/820L Recycling Lid, Brushes ML0770RM-BSA",
       "code": "ML0770RM-BSA",
       "description": [
         "The 770 / 820 litre Recycling lid with brushes boasts a vandal-proof flap, interchangeable for various applications. Its front face is inclined to eliminate water retention, while the flap can be independently locked for added security. The black base and coloured flap reduce costs, and its nested design makes for cost-effective freight. Made with high dome and deep ribbing, this lid provides exceptional strength and can be produced in recycled material.",
@@ -356,6 +360,7 @@
     {
       "id": "770-litre-recycling-lid-with-brushes",
       "name": "770 / 820 litre Recycling lid with brushes",
+      "metaTitle": "770/820L Recycling Lid, Brushes ME4929RM-BSA",
       "code": "ME4929RM-BSA",
       "description": [
         "This 770 / 820 litre Recycling lid includes brushes for easy collection of bottles and cans. Its high dome and deep ribbing offer exceptional strength, and the 3 large hinge lugs provide optimal durability. With a sloped form for efficient water draining and equipped to accept a patented CCE lock for added security, this lid is perfect for all your recycling needs.",
@@ -449,6 +454,7 @@
     {
       "id": "recycling-lid-with-brushes",
       "name": "1100 Litre Recycling lid with brushes",
+      "metaTitle": "1100L Recycling Lid with Brushes ME4937RM-BSA",
       "code": "ME4937RM-BSA",
       "description": [
         "Increase the strength of your recycling bin with our 1100 Litre Recycling lid with brushes. Our high dome and deep ribbing provide exceptional strength, while the sloped form helps with water draining. Plus, our lid has 3 large hinge lugs for optimal durability and security with a patented CCE lock.",
@@ -510,6 +516,7 @@
     {
       "id": "1100l-trade-waste-lid-1239mm-x-952mm-ml1120",
       "name": "1100L Trade Waste Lid - 1239mm x 952mm (Storm & Straight)",
+      "metaDescription": "Flat 1100 litre lid (ML1120) for Storm and Straight bins, 1239mm x 952mm, with a high dome, rain-shedding front and recessed handle.",
       "metaTitle": "1100L Storm & Straight Bin Lid (ML1120)",
       "code": "ML1120",
       "fits": [

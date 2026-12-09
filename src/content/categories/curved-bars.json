@@ -1,6 +1,6 @@
 {
   "title": "Curved Bars",
-  "description": "Curved bars and bale bars for skip and container builds.",
+  "description": "Curved bars and bale bars for skip and container builds, including 150M19 and 080M40 (EN8) steel. Order with matching cheek plates.",
   "group": "skip-parts",
   "order": 8,
   "goesWith": [
@@ -11,6 +11,7 @@
     {
       "id": "bfd4225-curved-bar",
       "name": "Bale Bar",
+      "metaDescription": "Curved bale bar for skip and container builds, in 150M19 (BFD4225) or 080M40 EN8 steel (BFD4226). Order with matching cheek plates from Skip Bits.",
       "options": {
         "name": "Material",
         "choices": [

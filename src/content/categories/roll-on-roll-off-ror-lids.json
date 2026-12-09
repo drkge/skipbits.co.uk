@@ -1,6 +1,6 @@
 {
   "title": "Roll-on Roll-off (RORO) Lids & Doors",
-  "description": "Lids and doors for roll-on roll-off containers.",
+  "description": "Lids, overlapping doors and rolling roofs for roll-on roll-off (RORO) containers, including a 1220mm x 1717mm lid. Ask for a price.",
   "group": "lids",
   "order": 18,
   "goesWith": [
@@ -26,6 +26,7 @@
     {
       "id": "roll-on-roll-off-lid-1220mm-x-1717mm",
       "name": "Roll-on Roll-off Lid - 1220mm x 1717mm",
+      "metaDescription": "Roll-on roll-off lid, 1220mm x 1717mm (CM4868), to cover RORO containers. Call or email Skip Bits with the part code for a price and availability.",
       "code": "CM4868",
       "description": [
         "To cover RORO containers."
@@ -37,6 +38,7 @@
     {
       "id": "roro-rolling-roof-1029mm-x-1175mm",
       "name": "RORO Rolling Roof - 1029mm x 1175mm",
+      "metaDescription": "RORO rolling roof, 1029mm x 1175mm (RR4146): sliding lids for roll-on roll-off containers, 12 per container. Call Skip Bits for a price.",
       "code": "RR4146",
       "description": [
         "Sliding lids for RORO Containers (12 required per container)"

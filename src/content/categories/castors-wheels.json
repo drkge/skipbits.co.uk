@@ -1,6 +1,6 @@
 {
   "title": "Castors & Wheels",
-  "description": "Castors, wheels and tyres for wheelie bins and four-wheeled containers.",
+  "description": "160mm and 200mm castors, tyres, axles, nose wheels and central locking kits for wheelie bins and four-wheeled containers.",
   "group": "bin-spares",
   "order": 26,
   "seeAlso": {
@@ -127,6 +127,7 @@
     {
       "id": "axle-552mm-240l-wheelie-bins",
       "name": "Axle 552mm - 240L Wheelie Bins",
+      "metaDescription": "552mm replacement axle (WBA552) for 240 litre two-wheeled wheelie bins. Call or email Skip Bits with the part code for a price and availability.",
       "code": "WBA552",
       "description": [
         "552mm replacement axle for 240 litre two-wheeled wheelie bins."
