@@ -66,7 +66,7 @@ const socialImage = product.photos[0] ? (await getImage({ src: product.photos[0]
     <Breadcrumbs trail={trail} />
   </div>
 
-  <div class="wrap mt-8 grid gap-10 lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-16" data-product>
+  <div class="wrap mt-8 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-16" data-product>
     <div class="mx-auto w-full max-w-md lg:max-w-none">
       <ProductImage
         image={product.photos[0]}
@@ -166,7 +166,7 @@ const socialImage = product.photos[0] ? (await getImage({ src: product.photos[0]
             <Icon name="lucide:phone" class="size-5" />
             Call {BUSINESS.telephoneDisplay}
           </a>
-          <a href={enquiryMailto(product)} class="btn btn-outline">
+          <a href={enquiryMailto(product)} class="btn btn-outline whitespace-normal [overflow-wrap:anywhere]">
             <Icon name="lucide:mail" class="size-5" />
             Email {BUSINESS.email}
           </a>
@@ -191,19 +191,19 @@ const socialImage = product.photos[0] ? (await getImage({ src: product.photos[0]
       <section class="mt-8 max-w-prose" aria-labelledby="part-details">
         <h2 id="part-details" class="text-lg font-semibold text-ink">Part details</h2>
         <dl class="mt-3 divide-y divide-stone-100 border-y border-stone-100 text-sm">
-          <div class="grid grid-cols-[9rem_1fr] gap-4 py-2.5">
+          <div class="grid grid-cols-[7rem_minmax(0,1fr)] sm:grid-cols-[9rem_minmax(0,1fr)] gap-4 py-2.5">
             <dt class="font-semibold text-ink">Part</dt>
             <dd class="text-stone-600">{product.name}</dd>
           </div>
           {
             product.code && (
-              <div class="grid grid-cols-[9rem_1fr] gap-4 py-2.5">
+              <div class="grid grid-cols-[7rem_minmax(0,1fr)] sm:grid-cols-[9rem_minmax(0,1fr)] gap-4 py-2.5">
                 <dt class="font-semibold text-ink">Part code</dt>
                 <dd class="font-mono text-stone-600">{product.code}</dd>
               </div>
             )
           }
-          <div class="grid grid-cols-[9rem_1fr] gap-4 py-2.5">
+          <div class="grid grid-cols-[7rem_minmax(0,1fr)] sm:grid-cols-[9rem_minmax(0,1fr)] gap-4 py-2.5">
             <dt class="font-semibold text-ink">Range</dt>
             <dd class="text-stone-600">
               <a href={category.href} class="text-brand-600 hover:underline">{category.title}</a>, in {group.title.toLowerCase()}
@@ -211,7 +211,7 @@ const socialImage = product.photos[0] ? (await getImage({ src: product.photos[0]
           </div>
           {
             product.options && (
-              <div class="grid grid-cols-[9rem_1fr] gap-4 py-2.5">
+              <div class="grid grid-cols-[7rem_minmax(0,1fr)] sm:grid-cols-[9rem_minmax(0,1fr)] gap-4 py-2.5">
                 <dt class="font-semibold text-ink">{product.options.name}</dt>
                 <dd class="text-stone-600">
                   {product.options.choices.length} to choose from: {product.options.choices.map((choice) => choice.name).join(", ")}
@@ -221,20 +221,20 @@ const socialImage = product.photos[0] ? (await getImage({ src: product.photos[0]
           }
           {
             product.fits.length > 0 && (
-              <div class="grid grid-cols-[9rem_1fr] gap-4 py-2.5">
+              <div class="grid grid-cols-[7rem_minmax(0,1fr)] sm:grid-cols-[9rem_minmax(0,1fr)] gap-4 py-2.5">
                 <dt class="font-semibold text-ink">Fits</dt>
                 <dd class="text-stone-600">{product.fits.join(", ")} bins</dd>
               </div>
             )
           }
-          <div class="grid grid-cols-[9rem_1fr] gap-4 py-2.5">
+          <div class="grid grid-cols-[7rem_minmax(0,1fr)] sm:grid-cols-[9rem_minmax(0,1fr)] gap-4 py-2.5">
             <dt class="font-semibold text-ink">How to order</dt>
             <dd class="text-stone-600">
-              Call {BUSINESS.telephoneDisplay} or email {BUSINESS.email} with the part code and quantity for a price and
+              Call {BUSINESS.telephoneDisplay} or email <span class="[overflow-wrap:anywhere]">{BUSINESS.email}</span> with the part code and quantity for a price and
               availability.
             </dd>
           </div>
-          <div class="grid grid-cols-[9rem_1fr] gap-4 py-2.5">
+          <div class="grid grid-cols-[7rem_minmax(0,1fr)] sm:grid-cols-[9rem_minmax(0,1fr)] gap-4 py-2.5">
             <dt class="font-semibold text-ink">Supplied by</dt>
             <dd class="text-stone-600">
               Skip Bits, part of {BUSINESS.legalName}, {BUSINESS.address.locality}, {BUSINESS.address.region}
