@@ -2,6 +2,12 @@
 import { Icon } from "astro-icon/components";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { TEL_HREF, BUSINESS } from "@/consts";
+import { getCategories, getProducts } from "@/lib/catalog";
+
+// Old Shopify links such as /collections/skip-lids/products/<product> have no page
+// here, so the script below forwards them to the product or collection they meant.
+const products = (await getProducts()).map((product) => product.id);
+const collections = (await getCategories()).map((category) => category.id);
 ---
 
 <BaseLayout title="Page not found" noindex>
@@ -31,3 +37,23 @@ import { TEL_HREF, BUSINESS } from "@/consts";
     </div>
   </div>
 </BaseLayout>
+
+<script is:inline define:vars={{ products, collections }}>
+  (function () {
+    var path = location.pathname.replace(/\/+$/, "");
+    var product = path.match(/^\/collections\/[^/]+\/products\/([^/]+)$/);
+    if (product && products.indexOf(product[1]) !== -1) {
+      location.replace("/products/" + product[1] + "/");
+      return;
+    }
+    var collection = path.match(/^\/collections\/([^/]+)\/.+$/);
+    if (collection && collections.indexOf(collection[1]) !== -1) {
+      location.replace("/collections/" + collection[1] + "/");
+      return;
+    }
+    // Otherwise start a search with the words from the old address.
+    var words = decodeURIComponent(path.split("/").pop() || "").replace(/[-_]+/g, " ").replace(/\.html?$/, "").trim();
+    var input = document.getElementById("q404");
+    if (input && words) input.value = words;
+  })();
+</script>
