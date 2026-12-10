@@ -18,6 +18,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.changed.outputs.urls }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -37,6 +39,36 @@ jobs:
       - name: Build site
         run: npm run build
 
+      # Compare the new sitemap's <lastmod> dates with the live one's, so only
+      # pages that changed (or were added or removed) go to IndexNow. A manual
+      # run (Actions → Run workflow) sends every page.
+      - name: List changed pages
+        id: changed
+        env:
+          HOST: skipbits.co.uk
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import glob, os, re, urllib.request
+
+          def entries(xml):
+              return dict(re.findall(r"<loc>([^<]+)</loc>(?:<lastmod>([^<]*)</lastmod>)?", xml))
+
+          new = {}
+          for f in glob.glob("dist/sitemap-[0-9]*.xml"):
+              new.update(entries(open(f).read()))
+          try:
+              assert os.environ["MANUAL"] != "true"
+              get = lambda u: urllib.request.urlopen(u, timeout=30).read().decode()
+              live = {}
+              for part in re.findall(r"<loc>([^<]+)</loc>", get(f"https://{os.environ['HOST']}/sitemap-index.xml")):
+                  live.update(entries(get(part)))
+              changed = [u for u in new if live.get(u) != new[u]] + [u for u in live if u not in new]
+          except Exception:
+              changed = list(new)
+          print("urls=" + " ".join(changed))
+          PY
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
@@ -53,22 +85,24 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v5
 
-  # Tell Bing (and other IndexNow search engines) about the site's pages
-  # straight after each deploy, rather than waiting for them to crawl.
+  # Tell Bing (and other IndexNow search engines) about the changed pages
+  # straight after each deploy, rather than waiting for them to crawl. Only
+  # changed pages go: resubmitting unchanged ones counts against the site.
   indexnow:
-    needs: deploy
+    needs: [build, deploy]
+    if: needs.build.outputs.changed != ''
     runs-on: ubuntu-latest
     env:
       HOST: skipbits.co.uk
       KEY: f4ed7e4394f20f0058b7dbc4f6075fd4
+      URLS: ${{ needs.build.outputs.changed }}
     steps:
-      - name: Submit sitemap URLs to IndexNow
+      - name: Submit changed pages to IndexNow
         run: |
           sleep 60
-          urls=$(curl -fsSL "https://$HOST/sitemap-index.xml" \
-            | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' \
-            | xargs -n1 curl -fsSL | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g')
-          echo "Submitting $(echo "$urls" | wc -l) URLs"
+          urls=$(echo "$URLS" | tr ' ' '\n')
+          echo "Submitting $(echo "$urls" | wc -l) URLs:"
+          echo "$urls"
           jq -n --arg host "$HOST" --arg key "$KEY" --arg urls "$urls" \
             '{host: $host, key: $key, keyLocation: "https://\($host)/\($key).txt", urlList: ($urls | split("\n") | map(select(length > 0)))}' \
             | curl -sS -o /dev/null -w "IndexNow responded %{http_code}\n" --fail-with-body \
