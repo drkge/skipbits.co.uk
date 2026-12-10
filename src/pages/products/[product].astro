@@ -1,6 +1,6 @@
 ---
+import { SHARE_IMAGE } from "@/lib/share-image";
 import type { GetStaticPaths } from "astro";
-import { getImage } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
@@ -51,7 +51,8 @@ const description =
 const fullTitle = product.code ? `${product.name} (${product.code})` : product.name;
 const title = product.metaTitle ?? (fullTitle.length <= 48 ? fullTitle : product.name.length <= 48 ? product.name : fullTitle);
 
-const socialImage = product.photos[0] ? (await getImage({ src: product.photos[0], format: "png" })).src : undefined;
+// A 1200 x 630 card with the photo on white, built by src/pages/og/.
+const socialImage = product.photos[0] ? `/og/${product.id}.jpg` : undefined;
 
 // No Product schema: Google requires offers, reviews or a rating, and products have no listed price.
 ---
@@ -61,6 +62,7 @@ const socialImage = product.photos[0] ? (await getImage({ src: product.photos[0]
   description={description}
   image={socialImage}
   imageAlt={product.name}
+  imageSize={socialImage ? SHARE_IMAGE : undefined}
   schema={[breadcrumbList(trail)]}
 >
   <div class="wrap pt-8">
