@@ -3,8 +3,10 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import icon from "astro-icon";
+import { readFileSync, readdirSync } from "node:fs";
 
 import { SITE_URL } from "./src/consts";
+import { lastChanged } from "./src/lib/git-dates.mjs";
 
 /**
  * Pages that deserve more weight than the default in the sitemap.
@@ -29,6 +31,25 @@ const LEGACY_SIZE_COLLECTIONS = {
   "1280-litre-bin-lid": "1280L",
   "1700-litre-bin-lids": "1700L",
 };
+
+/**
+ * The source files behind each page, so its sitemap <lastmod> is the date its
+ * content last changed. Products live in their category's JSON file.
+ * @type {Map<string, string[]>}
+ */
+const SOURCES = new Map([
+  ["/", ["src/pages/index.astro"]],
+  ["/collections/", ["src/pages/collections/index.astro", "src/content/categories"]],
+  ["/contact/", ["src/pages/contact.astro"]],
+  ["/privacy/", ["src/pages/privacy.astro"]],
+]);
+for (const f of readdirSync("./src/content/categories").filter((f) => f.endsWith(".json"))) {
+  const file = `src/content/categories/${f}`;
+  SOURCES.set(`/collections/${f.slice(0, -5)}/`, [file]);
+  /** @type {{ products: { id: string }[] }} */
+  const { products } = JSON.parse(readFileSync(file, "utf8"));
+  for (const { id } of products) SOURCES.set(`/products/${id}/`, [file]);
+}
 
 // https://astro.build/config
 export default defineConfig({
@@ -79,7 +100,9 @@ export default defineConfig({
         const match = PRIORITIES.find(([pattern]) => pattern.test(pathname));
         item.priority = match ? match[1] : 0.5;
         item.changefreq = /** @type {any} */ (match ? match[2] : "yearly");
-        item.lastmod = new Date().toISOString();
+        const sources = SOURCES.get(pathname);
+        const lastmod = sources && lastChanged(sources);
+        if (lastmod) item.lastmod = lastmod;
         return item;
       },
     }),
