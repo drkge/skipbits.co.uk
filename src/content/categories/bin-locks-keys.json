@@ -19,6 +19,7 @@
     {
       "id": "directional-lock",
       "name": "Directional Lock",
+      "metaDescription": "Directional lock (C11DL4) for trade waste bins. Call or email Skip Bits with the part code and quantity you need for price and availability.",
       "code": "C11DL4",
       "description": [],
       "images": []
@@ -26,6 +27,7 @@
     {
       "id": "gravity-lock",
       "name": "Gravity Lock",
+      "metaDescription": "Gravity lock for trade waste and wheelie bins. We also supply slam, lever and Press 2 Lock types, plus keys. Call or email for price and availability.",
       "code": "GRAVITY LOCK",
       "description": [],
       "images": []
@@ -96,6 +98,7 @@
     {
       "id": "security-post-lock-forest-lock-spine-lock",
       "name": "Security Post Lock / Forest Lock (Spine Lock)",
+      "metaDescription": "Security post lock (L46), also known as a forest lock or spine lock, for trade waste bins. Call or email Skip Bits for price and availability.",
       "code": "L46",
       "description": [],
       "images": []
@@ -145,6 +148,7 @@
     {
       "id": "standard-traingle-key",
       "name": "Standard Triangle Key",
+      "metaDescription": "Standard triangle key (HLLOCKS154) for trade waste bin locks. An extended version is also available. Call or email Skip Bits for price and availability.",
       "code": "HLLOCKS154",
       "description": [],
       "images": []

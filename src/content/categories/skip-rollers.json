@@ -1,6 +1,6 @@
 {
   "title": "Skip Rollers",
-  "description": "Steel and polyurethane rollers for roll-on and hook-loader skips, with matching shafts and mounting plates.",
+  "description": "Steel and polyurethane rollers for roll-on and hook-loader skips, for 35mm and 40mm shafts, with matching shafts and mounting plates. Call or email for a price.",
   "group": "skip-parts",
   "order": 1,
   "goesWith": [
@@ -12,6 +12,7 @@
     {
       "id": "poly-roller",
       "name": "Poly Roller",
+      "metaDescription": "Quiet, smooth-running skip roller with a 25mm thick polyurethane surface, for 35mm diameter shafts. Part code BFD5476. Call or email for a price.",
       "code": "BFD5476",
       "description": [
         "This Poly Roller features a 25mm thick polyurethane layer on its surface, providing a quiet and smooth operation. Its design is suitable for 35mm diameter shafts, making it a versatile choice for various applications. Reduce noise and increase efficiency with the Poly Roller."
@@ -23,6 +24,7 @@
     {
       "id": "skip-roller-bfd4719",
       "name": "Rear Steel Roller",
+      "metaDescription": "Rear steel roller (BFD4719) for skips, to suit a 40mm shaft. Matching shafts and mounting plates also available. Call or email Skip Bits for a price.",
       "code": "BFD4719",
       "description": [
         "Skip Roller (BFD4719) is a versatile and sturdy choice for any 40mm shaft application."
@@ -45,6 +47,7 @@
     {
       "id": "skip-roller-bfd4017",
       "name": "Rear Steel Roller",
+      "metaDescription": "BFD4017 rear steel skip roller for 40mm shafts. Order it with a matching shaft and mounting plate. Call or email Skip Bits for price and availability.",
       "code": "BFD4017",
       "description": [
         "Skip Roller (BFD4017) is a versatile and sturdy choice for any 40mm shaft application."
